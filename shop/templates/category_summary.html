@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+        <!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Digikala</h1>
+                    <p class="lead fw-normal text-white-50 mb-0"> product categories &hearts;</p>
+                </div>
+            </div>
+        </header>
+        <center>
+        <br>
+        <h1 class="col">categories</h1>
+        <br>
+        <div class="container">
+            <div class="row">
+                <container>
+                    <div class="col-8">    
+                        <p align="justify">
+                            {% for cat in category %}
+                               <a href="{% url 'category' cat.name  %}"> <h5>{{cat.name }}</h5></a>
+                            {% endfor %}
+                        </p>                    
+                    </div>
+                </container>
+            </div>
+        </div>
+        <br>
+        </center>
+{% endblock %}

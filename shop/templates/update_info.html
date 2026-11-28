@@ -1,0 +1,40 @@
+    {% extends 'base.html' %}
+    {% block content %}
+        <!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Digikala</h1>
+                    <p class="lead fw-normal text-white-50 mb-0"> complete your information to place order &hearts;</p>
+                </div>
+            </div>
+        </header>
+        <br>
+        <div class="container" dir="rtl">
+            <div class="row">
+                <container>
+                    <div class="col-10"> 
+                        <strong>اطلاعات کاربری</strong>
+                        <br><br>   
+                        <p align="justify">
+                            <form method="POST" action="{% url 'update_info' %}">
+                                {% csrf_token %}
+                                    {{ form.as_p }}
+                                    <br>
+                                    <!-- <div class="mb-3 form-field">
+                                        <input type="checkbox" id="exampleCheck1" class="check">
+                                        <label for="exampleCheck1">Check me out</label>
+                                    </div> -->
+                                    <strong>اطلاعات ارسال</strong>
+                                    <br><br>
+                                    {{ shipping_form.as_p }}   
+                                <button type="submit" class="btn btn-secondary">edit</button>
+                            </form>
+                            <br>
+                        </p>                    
+                    </div>
+                </container>
+            </div>
+        </div>
+        <br>
+    {% endblock %}

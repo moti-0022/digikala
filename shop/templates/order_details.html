@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block content %}
+        <!-- Header
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Digikala</h1>
+                    <p class="lead fw-normal text-white-50 mb-0"> With this shop hompeage template &hearts;</p>
+                </div>
+            </div>
+        </header> -->
+        <center>
+        <br>
+        <br>
+        <div class="container">
+            <div class="row">
+                <container>
+                    <div class="col-8"> 
+
+                    <h3>جزییات سفارش</h3>
+                    <br>
+
+                    <div class="card">
+                    <div class="card-header">
+                        سفارش {{ order.id }} - {{ order.amount_paid|intcomma }} تومان
+                    </div>
+                        <div class="card-body">
+                            نام: {{ order.full_name }}<br>
+                            ایمیل: {{ order.email }}<br>
+                            آدرس: {{ order.shipping_adderss }}<br>
+                            تاریخ ثبت: {{ order.date_ordered|date:"Y-m-d H:i:s" }}<br>
+                            آخرین ویرایش: {{ order.last_update|date:"Y-m-d H:i:s" }}<br>
+                            وضعیت: {{ order.get_status_display }}<br>
+                            <hr>
+                            کالا ها:<br>
+                            {% for item in items%}
+                                {{ item.product }} | {{ item.quantity }} عدد | {{ item.price|intcomma }} تومان <br>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <br>
+                    <a href="{% url 'orders' %}" class="btn btn-secondary">Go somewhere</a>
+                    </div>
+                </container>
+            </div>
+        </div>
+        <br><br><br>
+        </center>
+{% endblock %}

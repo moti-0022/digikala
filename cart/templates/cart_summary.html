@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+<!-- {% load static %}
+{% load humanize %} -->
+{% block content %}
+    <!-- Header-->
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="text-center text-white">
+                <h1 class="display-4 fw-bolder">Digikala</h1>
+                <p class="lead fw-normal text-white-50 mb-0"> With this shop hompeage template &hearts;</p>
+            </div>
+        </div>
+    </header>
+    <center>
+    <br><br><br>
+    {% if cart_products %}
+            {% for product in cart_products%}
+    <div class="container">
+        <div class="card shadow-sm p-4" >
+            <div class="row align-items-center g-4">
+
+                <div class="col-md-7">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold mb-3">{{ product.name }}</h4>
+                        <br>
+                        <p class="card-text text-socondary lh-lg mb-4">{{ product.description }}</p>
+                        {% if product.is_sale %}
+                        <p class="card-text">قیمت: <strike> {{ product.price |intcomma }} </strike><br>{{ product.sale_price |intcomma }}</p>
+                        {% else %}
+                        <p class="card-text ">قیمت: {{ product.price |intcomma }}</p>
+                        {% endif %}
+                    
+                        <div class="form-field" id="select{{product.id}}">
+                            <label for="select{{product.id}}" class="form-label">تعداد </label>
+                            <select class="form-control" id="select{{product.id}}">
+                                
+                                {% for key,value in quantities.items %}
+                                    {% if key == product.id|slugify %}
+                                        <option selected>{{ value }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+
+                        </p>
+                        <br>
+                        <button class="btn btn-primary update-cart" type="button" data-index={{product.id}}>edit</button>
+                        <button class="btn btn-danger delete-product" type="button" data-index={{product.id}}>Delete</button>
+                        <a href="{% url 'home' %}" class="btn btn-secondary">back home</a>
+                    </div>
+                </div>
+                <div class="col-md-5 d-flex justify-content-end">
+                    <img src="{{ product.picture.url }}"
+                    class="img-fluid rounded"
+                    alt="{{ product.name }}"
+                    style="max-height: 350px; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    {% endfor %}
+    <br>
+    <h4> قیمت کل : {{total|intcomma}}</h4>
+    <br>
+    <a href="{% url 'checkout' %}" class="btn btn-success">invoice</a>
+    {% else %}
+    <h3 class="container"> سبد خرید شما خالی است &#128542;</h3>
+    {% endif %}
+    <br><br><br><br><br><br>
+
+    <script>
+        $(document).on('click', '.update-cart', function(e){
+            e.preventDefault();
+            var productid = $(this).data('index')
+            $.ajax({
+                type: 'POST',
+                url: '{% url "cart_update" %}',
+                data:{
+                    product_id: $(this).data('index'),
+                    product_qty: $('#select'+productid+' option:selected').text(),
+                    csrfmiddlewaretoken: '{{ csrf_token }}',
+                    action : 'post'
+                },
+                success: function(json){
+                    // console.log(json)
+                    // document.getElementById('cart_quantity').textContent = json.qty
+                    location.reload();
+                },
+
+                error: function(xhr, errmsg, err){
+                }
+            })
+
+        })
+
+                $(document).on('click', '.delete-product', function(e){
+            e.preventDefault();
+
+            $.ajax({
+                type: 'POST',
+                url: '{% url "cart_delete" %}',
+                data:{
+                    product_id: $(this).data('index'),
+                    csrfmiddlewaretoken: '{{ csrf_token }}',
+                    action : 'post'
+                },
+                success: function(json){
+                    // console.log(json)
+                    // document.getElementById('cart_quantity').textContent = json.qty
+                    location.reload();
+                },
+
+                error: function(xhr, errmsg, err){
+                }
+            })
+
+        })
+    </script>
+
+{% endblock %}

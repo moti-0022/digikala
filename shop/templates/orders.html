@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+        <!-- Header
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Digikala</h1>
+                    <p class="lead fw-normal text-white-50 mb-0"> With this shop hompeage template &hearts;</p>
+                </div>
+            </div>
+        </header> -->
+        <center>
+        <br>
+        <br>
+        <div class="container">
+            <div class="row">
+                <container>
+                    <div class="col-8"> 
+
+                    {% if other %}
+                    <h1 class="col">about us</h1> 
+                    <br>  
+                        <table class="table">
+                            <thead class="table-dark">
+                                <tr>
+                                <th scope="col">شماره سفارش</th>
+                                <th scope="col">نام</th>
+                                <th scope="col">تاریخ ثبت</th>
+                                <th scope="col">وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in other %}
+                                <tr>
+                                <th scope="row"><a href="{% url 'order_details' order.id %}"> سفارش شماره {{ order.id }}</a></th>
+                                <td>{{ order.full_name }}</td>
+                                <td>{{ order.date_ordered|date:"Y-m-d H:i:s" }}</td>
+                                <td>{{ order.get_status_display}}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                        سفارشی در جریان نیست
+                        {% endif %}
+
+                        <br><br>
+
+                        {% if delivered %}
+                        <h1 class="col">about us</h1> 
+                        <br>  
+                            <table class="table">
+                                <thead class="table-dark">
+                                    <tr>
+                                    <th scope="row">شماره سفارش</th>
+                                    <th scope="col">نام</th>
+                                    <th scope="col">تاریخ تحویل</th>
+                                    <th scope="col">وضعیت</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for order in delivered %}
+                                    <tr>
+                                    <th scope="row"><a href="{% url 'order_details' order.id %}"> سفارش شماره {{ order.id }}</a></th>
+                                    <td>{{ order.full_name }}</td>
+                                    <td>{{ order.last_update }}</td>
+                                    <td>{{ order.get_status_display}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                            {% else %}
+                            سفارشی در جریان نیست
+                            {% endif %}
+
+                    </div>
+                </container>
+            </div>
+        </div>
+        <br><br><br>
+        </center>
+{% endblock %}
