@@ -16,7 +16,7 @@ SECRET_KEY = 'django-insecure-+m=t0dlqz6wbpm(lt#kx1f#l^s^s!@bsrrmbio@5es%7r4$2#d
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['https://digikala-gfxs.onrender.com']
+ALLOWED_HOSTS = ['digikala-gfxs.onrender.com']
 
 
 # Application definition
